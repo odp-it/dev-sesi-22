@@ -9,10 +9,10 @@
 - [ ] L1-L4 selesai, jumlah cabang kembali `3`
 - [ ] Tabel expected error T1-T6 terisi
 - [ ] Q2-Q8 sesuai kolom dan jumlah baris expected
-- [ ] Lab: `db/01-ddl.sql`, `db/02-seed.sql`, `db/03-test-invalid.sql` (minimal 3 ditolak) dan `db/00-run-all.sql` ada di repo kelompok; `00-run-all.sql` jalan dua kali tanpa error
-- [ ] Lab: `lab/cek-lab.sql` dengan awalan kelompok menampilkan skor otomatis (target minimal 48 dari 80, setara 60%)
+- [ ] Lab: `db/01-ddl.sql`, `db/02-seed.sql`, `db/03-test-invalid.sql` (minimal 3 ditolak) dan `db/00-run-all.sql` ada di repo group; `00-run-all.sql` jalan dua kali tanpa error
+- [ ] Lab: `lab/cek-lab.sql` dengan awalan group menampilkan skor otomatis (target minimal 48 dari 80, setara 60%)
 - [ ] Lab: README repo bagian "Aturan data penting" terisi; semua perubahan sudah di-push
-- [ ] Malam hari 1: setiap anggota sudah membangun database kelompok di laptopnya dengan `00-run-all.sql`
+- [ ] Malam hari 1: setiap anggota sudah membangun database group di laptopnya dengan `00-run-all.sql`
 
 ## Verifikasi & Expected Result
 

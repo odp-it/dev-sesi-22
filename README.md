@@ -1,6 +1,6 @@
 # 22 - Oracle DDL, DML & Basic SQL
 
-Sesi ini mengubah ERD menjadi tabel Oracle, dikerjakan dalam dua bagian. Di Demo 1-4, kasus Tabungan UMKM (fitur keuangan digital untuk nasabah UMKM sebuah bank fiktif) dibangun bersama: 4 tabel dengan constraint di schema `ALP_DEV`, data contoh yang sama di semua laptop, bukti bahwa constraint menolak data yang salah, dan 8 query laporan dasar. Di Lab, kelompok menerapkan hal yang sama untuk ALP-nya sendiri di repo kelompok (Tahap 2 dari 3): `db/01-ddl.sql`, `db/02-seed.sql`, `db/03-test-invalid.sql`, dan `db/00-run-all.sql`, dengan rubrik 100 poin sebagai panduan.
+Sesi ini mengubah ERD menjadi tabel Oracle, dikerjakan dalam dua bagian. Di Demo 1-4, kasus Tabungan UMKM (fitur keuangan digital untuk nasabah UMKM sebuah bank fiktif) dibangun bersama: 4 tabel dengan constraint di schema `ALP_DEV`, data contoh yang sama di semua laptop, bukti bahwa constraint menolak data yang salah, dan 8 query laporan dasar. Di Lab, group menerapkan hal yang sama untuk ALP-nya sendiri di repo group (Tahap 2 dari 3): `db/01-ddl.sql`, `db/02-seed.sql`, `db/03-test-invalid.sql`, dan `db/00-run-all.sql`, dengan rubrik 100 poin sebagai panduan.
 
 ## Environment & Tools
 
@@ -14,7 +14,7 @@ Sama dengan sesi 21. Tidak ada instalasi baru.
 
 Versi dicek 22 Nov 2026: Oracle AI Database 26ai Free 23.26.4.0.0 (`container-registry.oracle.com/database/free:23.26.4.0-lite`), Docker Desktop (Docker Engine 29.9.3), Oracle SQL Developer for VS Code 26.3.1.
 
-**Auto Commit mati.** Koneksi SQL Developer for VS Code dibuat dengan Auto Commit tidak dicentang (default). Artinya `INSERT`, `UPDATE`, dan `DELETE` belum permanen sampai `COMMIT` dijalankan. Session lain (aplikasi, anggota kelompok lain, sesi 23) tidak melihat data yang belum di-commit.
+**Auto Commit mati.** Koneksi SQL Developer for VS Code dibuat dengan Auto Commit tidak dicentang (default). Artinya `INSERT`, `UPDATE`, dan `DELETE` belum permanen sampai `COMMIT` dijalankan. Session lain (aplikasi, anggota group lain, sesi 23) tidak melihat data yang belum di-commit.
 
 ### Cara menjalankan SQL di VS Code
 
@@ -36,15 +36,15 @@ config:
     wrappingWidth: 260
 ---
 flowchart LR
-  s21["Sesi 21<br/>Tahap 1<br/>ERD + kamus data"]
+  s21["Sesi 21<br/>Tahap 1<br/>ERD + data dictionary"]
   s22["Sesi 22 · sesi ini<br/>Tahap 2<br/>tabel + data contoh"]
   s23["Sesi 23<br/>Tahap 3<br/>laporan + index"]
-  s24["Sesi 24<br/>16.00<br/>presentasi kelompok"]
+  s24["Sesi 24<br/>16.00<br/>presentasi group"]
   be["Sesi backend<br/>Node.js/Express"]
-  s21 -->|kamus data| s22
+  s21 -->|data dictionary| s22
   s22 -->|tabel + data| s23
   s23 -->|README + bukti cek| s24
-  s24 -->|repo kelompok| be
+  s24 -->|repo group| be
   style s21 fill:#1C4587,color:#fff,stroke:#1C4587
   style s22 fill:#F06634,color:#fff,stroke:#F06634
   style s23 fill:#1C4587,color:#fff,stroke:#1C4587
@@ -52,17 +52,17 @@ flowchart LR
   style be fill:#1C4587,color:#fff,stroke:#1C4587
 ```
 
-| Tahap | Kapan | Hasil di repo kelompok |
+| Tahap | Kapan | Hasil di repo group |
 | --- | --- | --- |
-| 1 · ERD dan kamus data | Sesi 21 (hari 1 pagi) | `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/review.md` |
+| 1 · ERD dan data dictionary | Sesi 21 (hari 1 pagi) | `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/review.md` |
 | **2 · Database** | **Sesi 22 (hari 1 siang), lanjut malam hari 1** | **`db/00` sampai `03`, README bagian "Aturan data penting"** |
 | 3 · Laporan dan optimasi | Sesi 23 (hari 2 pagi) | `db/04` sampai `07` |
 
-Demo = kasus Tabungan UMKM, dikerjakan sendiri-sendiri di laptop masing-masing. Lab = hal yang sama untuk tema kelompok (Perbankan, E-commerce, atau Logistik). Instruktur menayangkan contoh hasil akhir per bagian di layar; filenya tidak dibagikan.
+Demo = kasus Tabungan UMKM, dikerjakan sendiri-sendiri di laptop masing-masing. Lab = hal yang sama untuk tema group (Perbankan, E-commerce, atau Logistik). Instruktur menayangkan contoh hasil akhir per bagian di layar; filenya tidak dibagikan.
 
-## Dari Demo ke Tema Kelompok
+## Dari Demo ke Tema Group
 
-Setiap jenis aturan di Demo punya padanan di tema kelompok. Pakai tabel ini untuk memilih constraint yang bermakna bagi tabel kelompok. Nama constraint di kolom tema berasal dari contoh hasil akhir tiap tema (awalan `KAS_`, `MKT_`, `KRM_`).
+Setiap jenis aturan di Demo punya padanan di tema group. Pakai tabel ini untuk memilih constraint yang bermakna bagi tabel ALP group. Nama constraint di kolom tema berasal dari contoh hasil akhir tiap tema (awalan `KAS_`, `MKT_`, `KRM_`).
 
 | Jenis aturan | Demo (Tabungan UMKM) | Perbankan | E-commerce | Logistik |
 | --- | --- | --- | --- | --- |
@@ -73,7 +73,7 @@ Setiap jenis aturan di Demo punya padanan di tema kelompok. Pakai tabel ini untu
 | `CHECK` lintas kolom | `ck_accounts_closed` (Tantangan tambahan Demo 1) | `ck_kas_app_users_umkm` (pemilik wajib punya UMKM) | `ck_mkt_app_users_owner` | `ck_krm_shipments_delivered` (`TERKIRIM` wajib punya waktu diterima) |
 | Pengguna + role | - | `ck_kas_app_users_role`: `ADMIN`, `PEMILIK`, `STAF` | `ck_mkt_app_users_role`: `ADMIN`, `PENJUAL`, `PEMBELI` | `ck_krm_app_users_role`: `ADMIN`, `PETUGAS`, `KURIR` |
 
-Tabel user + role (`<awalan>_APP_USERS`) wajib ada di setiap kelompok: `username` UNIQUE, `password_hash`, `role` dengan `CHECK` daftar nilai, dan FK ke entity pemilik akun (boleh kosong untuk `ADMIN`). Dipakai untuk login dan JWT di sesi 34.
+Tabel user + role (`<awalan>_APP_USERS`) wajib ada di setiap group: `username` UNIQUE, `password_hash`, `role` dengan `CHECK` daftar nilai, dan FK ke entity pemilik akun (boleh kosong untuk `ADMIN`). Dipakai untuk login dan JWT di sesi 34.
 
 ## Struktur Repo
 
@@ -83,7 +83,7 @@ Tabel user + role (`<awalan>_APP_USERS`) wajib ada di setiap kelompok: `username
 | [`demo-2/`](demo-2/) | Demo 2 · Load Seed dan DML |
 | [`demo-3/`](demo-3/) | Demo 3 · Test Invalid Input |
 | [`demo-4/`](demo-4/) | Demo 4 · Query Laporan Dasar |
-| [`lab/`](lab/) | Lab · Tahap 2 Project: Database Kelompok |
+| [`lab/`](lab/) | Lab · Tahap 2 Project: Database Group |
 
 Setiap folder punya `README.md` berisi langkahnya. Kerjakan berurutan: `demo-1` sampai `demo-4`, lalu `lab`.
 
@@ -98,6 +98,6 @@ Setiap folder punya `README.md` berisi langkahnya. Kerjakan berurutan: `demo-1` 
 
 ## Cleanup
 
-Tabel dan data Tabungan UMKM dipakai di sesi 23, dan database kelompok dari `00-run-all.sql` dipakai di Lab sesi 23. Setelah selesai: `docker stop oracle-alp`.
+Tabel dan data Tabungan UMKM dipakai di sesi 23, dan database group dari `00-run-all.sql` dipakai di Lab sesi 23. Setelah selesai: `docker stop oracle-alp`.
 
 Sesi 23 memakai data ini untuk query lintas tabel (JOIN), transfer dengan transaksi, dan optimasi query dengan index.

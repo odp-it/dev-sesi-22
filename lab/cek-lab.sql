@@ -80,6 +80,6 @@ BEGIN
   baris('6. Data contoh (min. 3 baris)', n_data || ' dari ' || n_tabel,        p_data,   10);
   DBMS_OUTPUT.PUT_LINE(RPAD('-', 62, '-'));
   baris('Subtotal otomatis',                  '',                                    v_total,  80);
-  DBMS_OUTPUT.PUT_LINE('Dinilai manual (20): test invalid input 10, file jalan dua kali tanpa error 5, DDL cocok kamus data 5.');
+  DBMS_OUTPUT.PUT_LINE('Dinilai manual (20): test invalid input 10, file jalan dua kali tanpa error 5, DDL cocok data dictionary 5.');
 END;
 /
