@@ -4,7 +4,7 @@
 
 Jalankan 3.1 dan 3.2: kirim data yang salah dan catat pesan ORA dari constraint.
 
-Demo 3 dikerjakan bersama instruktur, langkah demi langkah (±35 menit): anatomi pesan ORA dengan satu `INSERT` cabang dobel, lalu 3.1 dan 3.2. Checkpoint: 3.2 (tabel expected error T1-T6 terisi), lalu pembahasan bersama.
+Demo 3 dikerjakan bersama, langkah demi langkah (±35 menit): anatomi pesan ORA dengan satu `INSERT` cabang dobel, lalu 3.1 dan 3.2. Checkpoint: 3.2 (tabel expected error T1-T6 terisi), lalu pembahasan bersama.
 
 ## 3.1 Baca file test invalid input
 

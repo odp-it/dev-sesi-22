@@ -4,7 +4,7 @@
 
 Kerjakan 1.1-1.4 dari starter `01-ddl.sql`: buat tabel beserta constraint-nya.
 
-Demo 1 dikerjakan bersama instruktur, langkah demi langkah (±43 menit): `CREATE TABLE branches` diketik dari nol dengan constraint satu per satu, lalu langkah 1.1-1.4 dari starter `01-ddl.sql`. Checkpoint: 1.2 (TODO lengkap) dan 1.4 (`19 rows selected.`). Tertinggal: lanjutkan dari README dengan bantuan pendamping.
+Demo 1 dikerjakan bersama, langkah demi langkah (±43 menit): `CREATE TABLE branches` diketik dari nol dengan constraint satu per satu, lalu langkah 1.1-1.4 dari starter `01-ddl.sql`. Checkpoint: 1.2 (TODO lengkap) dan 1.4 (`19 rows selected.`). Tertinggal: lanjutkan dari README dengan bantuan pendamping.
 
 ## 1.1 Mulai dari kosong
 
