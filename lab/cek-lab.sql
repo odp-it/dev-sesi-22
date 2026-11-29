@@ -1,8 +1,8 @@
--- Sesi 22 · Lab: cek otomatis Schema ALP Tim (80 poin otomatis; 20 poin dinilai manual)
+-- Sesi 22 · Lab: cek otomatis Schema ALP Group (80 poin otomatis; 20 poin dinilai manual)
 -- Cara pakai:
 --   1. Ganti awalan di baris DEFINE di bawah (huruf besar, tanpa garis bawah), mis. GRD untuk tabel GRD_*.
 --   2. Pasang koneksi ALP_DEV @ FREEPDB1, tekan Run Script (F5).
---   3. Baca tabel poin di Script Output. Perbaiki DDL tim, jalankan ulang file DDL, lalu cek lagi.
+--   3. Baca tabel poin di Script Output. Perbaiki DDL group, jalankan ulang file DDL, lalu cek lagi.
 -- File ini hanya membaca katalog dan menghitung baris; tidak mengubah data.
 
 SET SERVEROUTPUT ON SIZE UNLIMITED

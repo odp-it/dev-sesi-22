@@ -4,6 +4,8 @@
 
 Kerjakan 1.1-1.4 dari starter `01-ddl.sql`: buat tabel beserta constraint-nya.
 
+Demo 1 dikerjakan bersama instruktur, langkah demi langkah (±43 menit): `CREATE TABLE branches` diketik dari nol dengan constraint satu per satu, lalu langkah 1.1-1.4 dari starter `01-ddl.sql`. Checkpoint: 1.2 (TODO lengkap) dan 1.4 (`19 rows selected.`). Tertinggal: lanjutkan dari README dengan bantuan pendamping.
+
 ## 1.1 Mulai dari kosong
 
 1. Buka `00-reset.sql`, pasang koneksi `ALP_DEV @ FREEPDB1` (**Attach Connection**; tiap file `.sql` baru dipasangi koneksi sendiri, kalau lupa muncul `Error: No session associated with the current worksheet`). Kalau VS Code menanyakan `Do you trust the authors of the files in this folder?`, pilih **Trust Folder & Continue**; sebelum itu tombol Run belum aktif.
@@ -28,7 +30,7 @@ Di bawah komentar `TODO 1.3`, tulis satu perintah `ALTER TABLE customers ADD CON
 ## 1.4 Jalankan dan cek
 
 1. Pasang koneksi ke `01-ddl.sql`, tekan **F5**.
-2. Gulir **Script Output** ke bawah.
+2. Scroll **Script Output** ke bawah.
 
 Yang harus terlihat: `Table BRANCHES created.` sampai `Table TRANSACTIONS created.`, `Table CUSTOMERS altered.`, lalu daftar constraint yang diakhiri `19 rows selected.`
 

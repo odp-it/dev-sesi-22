@@ -4,6 +4,8 @@
 
 Kerjakan Q2-Q8: `WHERE`, `NULL`, urutan, aggregate, `GROUP BY`, dan `HAVING`.
 
+Demo 4 dikerjakan bersama instruktur, langkah demi langkah (±50 menit): urutan eksekusi `SELECT`, `WHERE`, `NULL`, `GROUP BY`/`HAVING`, sambil mengerjakan Q2-Q8. Checkpoint: jumlah baris Q1-Q8 (6, 2, 5, 13, 2, 4, 9, 3), lalu pembahasan bersama.
+
 Buka `03-queries.sql`, pasang koneksi. Q1 sudah dijawab sebagai contoh. Untuk Q2-Q8:
 
 1. Tulis query di baris kosong di bawah soal.

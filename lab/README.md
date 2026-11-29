@@ -2,13 +2,13 @@
 
 [Persiapan](../README.md) · [Troubleshooting](../TROUBLESHOOTING.md)
 
-**Skenario.** Seperti tim contoh yang membangun database Tabungan UMKM di Demo, group membangun database ALP-nya sendiri. ERD dan data dictionary dari sesi 21 (`docs/data-dictionary.md` di repo group) menjadi `db/01-ddl.sql`, lalu data contoh, test invalid input, dan satu perintah yang membangun ulang semuanya. Hasilnya dipakai sesi 23 (laporan dan optimasi) dan sesi backend. Instruktur menayangkan contoh hasil akhir per bagian di layar.
+**Skenario.** Seperti contoh database Tabungan UMKM yang dibangun di Demo, group membangun database ALP-nya sendiri. ERD dan data dictionary dari sesi 21 (`docs/data-dictionary.md` di repo group) menjadi `db/01-ddl.sql`, lalu data contoh, test invalid input, dan satu perintah yang membangun ulang semuanya. Hasilnya dipakai sesi 23 (laporan dan optimasi) dan sesi backend. Instruktur menayangkan contoh hasil akhir per bagian di layar.
 
 **Pola kerja repo.** Satu anggota menjadi driver dan mengetik di laptopnya; anggota lain membaca, mengusulkan, dan menjalankan di laptop masing-masing. Setiap perubahan di-commit dan di-push oleh driver, anggota lain `git pull`. Setelah `00-run-all.sql` selesai, **semua anggota** membangun database group di laptopnya sendiri (schema `ALP_DEV` milik laptop itu).
 
 Langkah (group):
 
-1. `git pull` di repo group. Buka `docs/data-dictionary.md` dan `docs/erd.drawio.png` (sudah diperbaiki sesuai `docs/review.md`).
+1. `git pull` di repo group. Buka `docs/data-dictionary.md` dan `docs/erd.drawio.png` (sudah disesuaikan dengan perubahan di `docs/starter-changes.md`).
 2. Tulis `db/01-ddl.sql` dari data dictionary. File template `db/01-ddl.sql` sudah berisi pola dan komentar petunjuk.
 
    - Awalan tabel ALP group (2-4 huruf, mis. `GRD_`), supaya tidak bentrok dengan tabel Tabungan UMKM.
@@ -19,7 +19,7 @@ Langkah (group):
 
    - `COMMENT ON TABLE` satu kalimat untuk setiap tabel.
 
-3. Tulis `db/02-seed.sql`: minimal 3 baris per tabel, data simulasi (kode berpenanda `SIM`, email `example.com`), `password_hash` berisi teks penanda seperti `HASH-SIMULASI-BUKAN-PASSWORD`, diakhiri `COMMIT`. Sisakan satu data parent yang sengaja belum punya pasangan (akun belum dipakai, produk belum pernah dipesan, kurir belum ditugaskan); dipakai laporan di sesi 23.
+3. Tulis `db/02-seed.sql`: minimal 3 baris per tabel, data simulasi (kode bertanda `SIM`, email `example.com`), `password_hash` berisi teks placeholder seperti `HASH-SIMULASI-BUKAN-PASSWORD`, diakhiri `COMMIT`. Sisakan satu data parent yang sengaja belum punya pasangan (akun belum dipakai, produk belum pernah dipesan, kurir belum ditugaskan); dipakai laporan di sesi 23.
 4. Tulis `db/03-test-invalid.sql`: minimal 3 perintah yang harus ditolak, kode ORA dan nama constraint ditulis di komentar atas perintahnya. File ini tidak dipanggil `00-run-all.sql`.
 5. Lengkapi `db/00-run-all.sql`: pemanggilan `@@01`, `@@02`, `@@04`, `@@05`, `@@07` sudah ada di template (`03` dan `06` sengaja tidak dipanggil; file yang belum diisi aman dipanggil); tambahkan query ringkasan jumlah baris tiap tabel. Jalankan dengan **F5** **dua kali berturut-turut** tanpa error.
 6. Buka `cek-lab.sql` sesi 22 (folder `lab` di repo `dev-sesi-22`, atau folder `challenge` di ZIP lab sesi 22), ganti awalan di baris `DEFINE awalan = 'GRD'`, pasang koneksi, tekan **F5**. Perbaiki sampai skor otomatis minimal 48 dari 80. File ini tidak perlu disalin ke repo group.
@@ -57,7 +57,7 @@ flowchart TB
   style f06 fill:#1C4587,color:#fff,stroke:#1C4587
 ```
 
-**Target malam hari 1.** Di kelas ±35 menit cukup untuk kerangka `db/01-ddl.sql`. Yang belum selesai dirampungkan malam ini: `db/01` sampai `03` lengkap, `00-run-all.sql` jalan dua kali tanpa error di laptop setiap anggota, `cek-lab.sql` minimal 48 dari 80, README bagian masalah, fitur MVP, dan aturan data penting. Besok pagi (sesi 23) group melanjutkan dari repo yang sama ke `db/04` sampai `07`.
+**Target malam hari 1.** Di kelas ±35 menit cukup untuk draft awal `db/01-ddl.sql`. Yang belum selesai diselesaikan malam ini: `db/01` sampai `03` lengkap, `00-run-all.sql` jalan dua kali tanpa error di laptop setiap anggota, `cek-lab.sql` minimal 48 dari 80, README bagian masalah, fitur MVP, dan aturan data penting. Besok pagi (sesi 23) group melanjutkan dari repo yang sama ke `db/04` sampai `07`.
 
 ## Rubrik Lab (100 poin)
 
@@ -69,14 +69,9 @@ flowchart TB
 | Constraint bernama | 10 | `cek-lab.sql` | Semua constraint memakai pola `pk_`, `uq_`, `fk_`, `ck_` |
 | Aturan data | 10 | `cek-lab.sql` | Minimal 2 constraint `CHECK` atau `UNIQUE` yang bermakna bisnis |
 | Data contoh | 10 | `cek-lab.sql` | Minimal 3 baris per tabel, data simulasi, diakhiri `COMMIT` |
-| Test invalid input | 10 | Instruktur atau group lain | Minimal 3 perintah di `db/03-test-invalid.sql` yang ditolak, kode ORA dicatat di komentar |
-| Idempoten | 5 | Instruktur atau group lain | `db/00-run-all.sql` dijalankan dua kali berturut-turut (F5) tanpa error |
-| Cocok data dictionary | 5 | Instruktur atau group lain | Nama tabel, kolom, dan tipe sama dengan ERD dan data dictionary group |
+| Test invalid input | 10 | Review | Minimal 3 perintah di `db/03-test-invalid.sql` yang ditolak, kode ORA dicatat di komentar |
+| Idempoten | 5 | Review | `db/00-run-all.sql` dijalankan dua kali berturut-turut (F5) tanpa error |
+| Cocok data dictionary | 5 | Review | Nama tabel, kolom, dan tipe sama dengan ERD dan data dictionary group |
 | **Total** | **100** | | |
 
-Rubrik ini panduan dan alat cek sendiri. Nilai project diberikan saat presentasi group di sesi 24 (skor `cek-lab.sql` ditempel di README bagian "Bukti cek"). Skor di bawah 60 saat waktu kelas habis: lanjutkan malam hari 1 sampai memenuhi rubrik.
-
-## Bonus Lab (opsional, maks. +10)
-
-1. Tambahkan kolom audit `updated_at TIMESTAMP` ke semua tabel ALP group dengan `ALTER TABLE`. Buktikan dengan satu query ke `USER_TAB_COLUMNS` bahwa kolom itu ada di setiap tabel berawalan group. Kalau kolomnya dimasukkan ke repo, tulis di `db/01-ddl.sql` (bukan `ALTER` terpisah) supaya `00-run-all.sql` tetap bisa dijalankan dua kali.
-2. Cocokkan DDL dengan `docs/data-dictionary.md` group dari sesi 21: untuk satu tabel, tampilkan nama kolom, tipe, panjang atau presisi, dan wajib diisi (`nullable`) dari `USER_TAB_COLUMNS`, lalu cari selisih dengan data dictionary. Perbaiki yang berbeda, data dictionary atau DDL, lalu commit.
+Rubrik ini panduan dan alat cek sendiri. Nilai project diberikan saat presentasi group di sesi 24 (skor `cek-lab.sql` ditempel di README bagian "Bukti cek"). Skor otomatis di bawah 48 dari 80 (60%) saat waktu kelas habis: lanjutkan malam hari 1 sampai memenuhi rubrik.

@@ -1,6 +1,7 @@
 -- Sesi 22 · Test invalid input
 -- Setiap perintah di bawah SENGAJA melanggar aturan data. Expected: semuanya DITOLAK Oracle.
--- Jalankan dengan Run Script (F5). Catat kode ORA dan nama constraint di tabel README langkah 2.4.
+-- Jalankan dengan Run Script (F5). Catat kode ORA dan nama constraint di tabel langkah 3.2 README.
+-- ID 1 aman dipakai di sini karena ../demo-1/00-reset.sql selalu mulai dari 1.
 
 -- T1. Nasabah baru dengan email yang sudah dipakai Rina Contoh
 INSERT INTO customers (cif_no, full_name, email, phone, segment, branch_id)

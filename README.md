@@ -54,7 +54,7 @@ flowchart LR
 
 | Tahap | Kapan | Hasil di repo group |
 | --- | --- | --- |
-| 1 · ERD dan data dictionary | Sesi 21 (hari 1 pagi) | `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/review.md` |
+| 1 · ERD dan data dictionary | Sesi 21 (hari 1 pagi) | `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/starter-changes.md` |
 | **2 · Database** | **Sesi 22 (hari 1 siang), lanjut malam hari 1** | **`db/00` sampai `03`, README bagian "Aturan data penting"** |
 | 3 · Laporan dan optimasi | Sesi 23 (hari 2 pagi) | `db/04` sampai `07` |
 
@@ -89,7 +89,7 @@ Setiap folder punya `README.md` berisi langkahnya. Kerjakan berurutan: `demo-1` 
 
 ## Studi Kasus
 
-**Tabungan UMKM**: bank fiktif dengan cabang, nasabah perorangan dan UMKM, rekening, dan transaksi. Di sesi 21 kasus ini sudah digambar sebagai ERD 4 entity oleh tim contoh. Sekarang ERD itu dijadikan tabel, diisi data simulasi, lalu dipakai untuk laporan. Tabel dan data yang sama dipakai lagi di sesi 23 dan sesi REST API.
+**Tabungan UMKM**: bank fiktif dengan cabang, nasabah perorangan dan UMKM, rekening, dan transaksi. Di sesi 21 kasus ini sudah digambar sebagai ERD 4 entity oleh group contoh. Sekarang ERD itu dijadikan tabel, diisi data simulasi, lalu dipakai untuk laporan. Tabel dan data yang sama dipakai lagi di sesi 23 dan sesi REST API.
 
 ## Bantuan
 

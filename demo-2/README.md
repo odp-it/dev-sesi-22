@@ -4,6 +4,8 @@
 
 Jalankan 2.1 dan 2.2: muat seed, lalu latihan `INSERT`, `UPDATE`, `DELETE` dengan `COMMIT` dan `ROLLBACK`.
 
+Demo 2 dikerjakan bersama instruktur, langkah demi langkah (±35 menit): seed 2.1, lalu `INSERT` dengan subquery FK, `UPDATE` tanpa `WHERE` dengan `ROLLBACK`, dan `COMMIT` di 2.2. Checkpoint: 2.1 (3 / 12 / 15 / 125, total saldo 218000000) dan 2.2 (AKTIF 14, DIBLOKIR 1).
+
 ## 2.1 Load seed
 
 1. Buka `02-seed.sql` dan pasang koneksi `ALP_DEV @ FREEPDB1` (file ini belum terhubung walau `../demo-1/01-ddl.sql` sudah), lihat sekilas: `INSERT` tanpa ID (diisi identity column) dan FK yang dicari lewat kode unik, mis. `(SELECT branch_id FROM branches WHERE branch_code = 'KCP-SIM-01')`.
