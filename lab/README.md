@@ -2,13 +2,13 @@
 
 [Persiapan](../README.md) · [Troubleshooting](../TROUBLESHOOTING.md)
 
-**Skenario.** Seperti tim contoh yang membangun database Tabungan UMKM di Demo, kelompok membangun database ALP-nya sendiri. ERD dan kamus data dari sesi 21 (`docs/kamus-data.md` di repo kelompok) menjadi `db/01-ddl.sql`, lalu data contoh, test invalid input, dan satu perintah yang membangun ulang semuanya. Hasilnya dipakai sesi 23 (laporan dan optimasi) dan sesi backend. Instruktur menayangkan contoh hasil akhir per bagian di layar.
+**Skenario.** Seperti tim contoh yang membangun database Tabungan UMKM di Demo, kelompok membangun database ALP-nya sendiri. ERD dan kamus data dari sesi 21 (`docs/data-dictionary.md` di repo kelompok) menjadi `db/01-ddl.sql`, lalu data contoh, test invalid input, dan satu perintah yang membangun ulang semuanya. Hasilnya dipakai sesi 23 (laporan dan optimasi) dan sesi backend. Instruktur menayangkan contoh hasil akhir per bagian di layar.
 
 **Pola kerja repo.** Satu anggota menjadi driver dan mengetik di laptopnya; anggota lain membaca, mengusulkan, dan menjalankan di laptop masing-masing. Setiap perubahan di-commit dan di-push oleh driver, anggota lain `git pull`. Setelah `00-run-all.sql` selesai, **semua anggota** membangun database kelompok di laptopnya sendiri (schema `ALP_DEV` milik laptop itu).
 
 Langkah (kelompok):
 
-1. `git pull` di repo kelompok. Buka `docs/kamus-data.md` dan `docs/erd.drawio.png` (sudah diperbaiki sesuai `docs/review.md`).
+1. `git pull` di repo kelompok. Buka `docs/data-dictionary.md` dan `docs/erd.drawio.png` (sudah diperbaiki sesuai `docs/review.md`).
 2. Tulis `db/01-ddl.sql` dari kamus data. File template `db/01-ddl.sql` sudah berisi pola dan komentar petunjuk.
 
    - Awalan tabel kelompok (2-4 huruf, mis. `GRD_`), supaya tidak bentrok dengan tabel Tabungan UMKM.
@@ -79,4 +79,4 @@ Rubrik ini panduan dan alat cek sendiri. Nilai project diberikan saat presentasi
 ## Bonus Lab (opsional, maks. +10)
 
 1. Tambahkan kolom audit `updated_at TIMESTAMP` ke semua tabel kelompok dengan `ALTER TABLE`. Buktikan dengan satu query ke `USER_TAB_COLUMNS` bahwa kolom itu ada di setiap tabel berawalan kelompok. Kalau kolomnya dimasukkan ke repo, tulis di `db/01-ddl.sql` (bukan `ALTER` terpisah) supaya `00-run-all.sql` tetap bisa dijalankan dua kali.
-2. Cocokkan DDL dengan `docs/kamus-data.md` kelompok dari sesi 21: untuk satu tabel, tampilkan nama kolom, tipe, panjang atau presisi, dan wajib diisi (`nullable`) dari `USER_TAB_COLUMNS`, lalu cari selisih dengan kamus. Perbaiki yang berbeda, kamus atau DDL, lalu commit.
+2. Cocokkan DDL dengan `docs/data-dictionary.md` kelompok dari sesi 21: untuk satu tabel, tampilkan nama kolom, tipe, panjang atau presisi, dan wajib diisi (`nullable`) dari `USER_TAB_COLUMNS`, lalu cari selisih dengan kamus. Perbaiki yang berbeda, kamus atau DDL, lalu commit.

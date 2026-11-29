@@ -54,7 +54,7 @@ flowchart LR
 
 | Tahap | Kapan | Hasil di repo kelompok |
 | --- | --- | --- |
-| 1 · ERD dan kamus data | Sesi 21 (hari 1 pagi) | `docs/erd.drawio.png`, `docs/kamus-data.md`, `docs/review.md` |
+| 1 · ERD dan kamus data | Sesi 21 (hari 1 pagi) | `docs/erd.drawio.png`, `docs/data-dictionary.md`, `docs/review.md` |
 | **2 · Database** | **Sesi 22 (hari 1 siang), lanjut malam hari 1** | **`db/00` sampai `03`, README bagian "Aturan data penting"** |
 | 3 · Laporan dan optimasi | Sesi 23 (hari 2 pagi) | `db/04` sampai `07` |
 
